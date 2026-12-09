@@ -1,0 +1,26 @@
+{
+  "name": "magpie-plugin-apifuli",
+  "version": "0.1.0",
+  "description": "magpie provider plugin: APIFULI (apifuli.com) OpenAI 兼容网关，邮箱密码登录、自动识别 key、key 别名、每日签到",
+  "type": "module",
+  "main": "./index.mjs",
+  "files": ["index.mjs", "README.md", "LICENSE", "icon.svg"],
+  "keywords": ["magpie", "magpie-plugin", "apifuli", "provider", "openai", "sub2api", "checkin"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KerwinZheung/magpie-plugin-apifuli.git"
+  },
+  "bugs": { "url": "https://github.com/KerwinZheung/magpie-plugin-apifuli/issues" },
+  "homepage": "https://github.com/KerwinZheung/magpie-plugin-apifuli#readme",
+  "magpie": {
+    "icon": "https://raw.githubusercontent.com/KerwinZheung/magpie-plugin-apifuli/main/icon.svg",
+    "name": "APIFULI (apifuli.com)",
+    "summary": {
+      "en": "APIFULI (apifuli.com) OpenAI-compatible gateway: sign-in, auto key discovery, key aliases and daily check-in.",
+      "zh": "APIFULI（apifuli.com）OpenAI 兼容网关：账号登录、自动识别 key、key 别名、每日签到。"
+    },
+    "maxConcurrency": 4,
+    "options": {}
+  }
+}
