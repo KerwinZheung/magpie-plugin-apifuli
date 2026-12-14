@@ -12,6 +12,33 @@ magpie provider 插件，对接 [APIFULI（apifuli.com）](https://apifuli.com/d
 - **余额显示**：读 `/auth/me` 的余额与并发上限。
 - **登录过期提示**：token 失效时返回 `signIn: "expired"`，magpie 会提示重新登录；refresh token 轮换后自动写回。
 
+## 上下文窗口（v0.2.0 新）
+
+规则很简单：**不设置默认 200K，设置了就完全按你设置的来**（不会被插件默认值压回去）。
+
+优先级（从高到低）：
+
+1. magpie 单模型设置：`magpie model context <provider>/<model> 1m`
+2. magpie 整站设置：`magpie model context "<provider>/*" 300k`
+3. 插件配置项里的 `contextWindow`（可选）
+4. 什么都不设 → **200000**（200K）
+
+支持**多个模型不同的上下文长度**，例如 A 模型 1M、B 模型 300K：
+
+```powershell
+magpie model context apifuli/gpt-6.1-sol 1m
+magpie model context apifuli/gpt-5.2 300k
+magpie model spec apifuli/gpt-6.1-sol   # 验证：context 1000000
+```
+
+插件配置项（可选，一般不用动）：
+
+```json
+{ "contextWindow": 512000, "outputWindow": 64000, "contexts": { "gpt-6.1-sol": 1050000 } }
+```
+
+输出窗口（output）同理：整站/单模型设置生效，默认 32000。
+
 ## 安装
 
 插件短名是 `apifuli`，与安装路径和系统无关。用 GitHub spec 安装：
